@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiikawa 夢幻快閃展</title>
+    <meta name="description" content="Chiikawa 夢幻快閃展 - 沉浸式可愛世界。探索柔軟粉彩的世界，來場充滿驚喜的互動式畫廊體驗。">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Varela+Round&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen w-screen overflow-x-hidden text-slate-500 font-sans relative cursor-default">
+
+    <!-- Background animations container (fixed so it stays while scrolling) -->
+    <div id="bg-effects" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Main Content: Vertical Scroll Container -->
+    <main id="main-content" class="relative z-10 w-full min-h-screen py-20 flex flex-col gap-24">
+
+        <!-- Welcome Card -->
+        <section
+            class="glass w-[90vw] max-w-4xl rounded-[3rem] p-10 md:p-14 flex flex-col items-center justify-center text-center mx-auto shadow-iridescent border border-white/80 drop-shadow-sm group hover:shadow-iridescent-hover transition-all duration-500">
+            <h1
+                class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-fuchsia-300 to-indigo-300 mb-6 drop-shadow-sm font-['Quicksand'] hover:scale-105 transition-transform duration-500 cursor-default">
+                Chiikawa<br /><span
+                    class="text-4xl md:text-6xl mt-4 block font-['Varela_Round'] tracking-wider">夢幻快閃展</span></h1>
+            <p
+                class="text-lg md:text-2xl font-medium text-slate-500/90 max-w-2xl leading-relaxed mt-4 font-['Quicksand']">
+                歡迎來到充滿軟萌與水晶魔法的世界
+                ✨<br />請向下捲動探索不同的主題區，點擊商品即可查看詳細資訊！</p>
+        </section>
+
+        <!-- Categories Container (Populated by JS) -->
+        <div id="categories-container" class="w-full flex flex-col gap-20 pb-20">
+            <!-- Loading State -->
+            <!-- Loading State -->
+            <div id="loading" class="w-full flex flex-col items-center justify-center py-20 animate-fade-in">
+                <div class="relative w-16 h-16 mb-4">
+                    <div class="absolute inset-0 border-4 border-rose-200/40 rounded-full"></div>
+                    <div
+                        class="absolute inset-0 border-4 border-t-rose-400 border-r-sky-300 border-b-transparent border-l-transparent rounded-full animate-spin">
+                    </div>
+                </div>
+                <p class="text-xl font-bold text-slate-500 font-['Quicksand'] animate-pulse">努力施展魔法載入商品中...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Product Detail Modal (Hidden by default) -->
+    <div id="product-modal"
+        class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/20 backdrop-blur-sm"></div>
+
+        <!-- Modal Content -->
+        <article
+            class="glass relative z-10 w-[90vw] max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2.5rem] p-6 md:p-10 flex flex-col md:flex-row gap-8 shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white/80 scale-95 transition-transform duration-300 hide-scrollbar"
+            id="modal-content-card">
+            <!-- Close Button -->
+            <button id="modal-close"
+                class="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 flex items-center justify-center rounded-full bg-white/50 text-gray-500 hover:bg-white hover:text-pink-500 transition-colors duration-300 z-20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Product Image Carousel Area -->
+            <div class="w-full md:w-1/2 flex flex-col gap-4 flex-shrink-0">
+                <!-- Main Image -->
+                <div
+                    class="w-full aspect-square rounded-[2rem] overflow-hidden relative drop-shadow-md border border-white/60 bg-white/40">
+                    <img id="modal-main-img" src="" alt=""
+                        class="w-full h-full object-cover transition-opacity duration-300">
+                </div>
+                <!-- Thumbnails -->
+                <div id="modal-thumbnails" class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-1">
+                    <!-- Thumbnails injected by JS -->
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="flex-1 flex flex-col justify-center">
+                <span id="modal-category"
+                    class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-2">Category</span>
+                <h2 id="modal-title" class="text-3xl md:text-4xl font-extrabold text-gray-700 mb-4 leading-tight">
+                    Product Name</h2>
+                <div class="w-12 h-1 bg-gradient-to-r from-pink-300 to-sky-300 rounded-full mb-6"></div>
+                <p id="modal-desc" class="text-base md:text-lg text-gray-600 font-medium leading-relaxed mb-6">
+                    Description goes here.</p>
+
+                <!-- Product Specifications -->
+                <div class="mb-8 flex-1">
+                    <h4 class="text-sm font-bold text-gray-500 mb-3 font-['Quicksand']">選擇規格款式</h4>
+                    <div id="modal-specs-container" class="flex flex-wrap gap-2">
+                        <!-- Specs injected by JS -->
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/40">
+                    <span id="modal-price" class="text-3xl font-extrabold text-pink-500 drop-shadow-sm">$0</span>
+                    <button id="add-to-cart-btn"
+                        class="px-8 py-3 bg-gradient-to-r from-pink-400 to-pink-300 hover:from-pink-500 hover:to-pink-400 text-white font-bold rounded-full shadow-lg hover:shadow-pink-300/50 hover:-translate-y-1 transition-all duration-300">
+                        放入購物車 🪄
+                    </button>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <button id="cart-float-btn"
+        class="fixed bottom-8 right-8 z-40 w-16 h-16 bg-white/90 backdrop-blur-md border border-white/80 rounded-full border-t-2 border-l-2 shadow-[0_8px_32px_rgba(200,160,255,0.4)] flex items-center justify-center text-rose-400 hover:scale-110 hover:bg-white transition-all duration-300 cursor-pointer group hover:shadow-[0_15px_40px_rgba(255,180,220,0.6)]">
+        <svg xmlns="http://www.w3.org/2000/svg"
+            class="h-7 w-7 transform group-hover:-rotate-12 transition-transform duration-300 drop-shadow-sm"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <!-- Badge -->
+        <span id="cart-badge"
+            class="absolute -top-1 -right-1 bg-gradient-to-br from-rose-300 to-rose-400 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white scale-0 transition-transform duration-300 shadow-sm font-['Quicksand']">0</span>
+    </button>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar"
+        class="fixed inset-y-0 right-0 z-50 w-full md:w-[28rem] glass border-l border-white/80 shadow-[-20px_0_50px_-10px_rgba(150,120,200,0.15)] transform translate-x-full transition-transform duration-500 flex flex-col font-['Quicksand']">
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-white/50 flex items-center justify-between">
+            <h2 class="text-2xl font-extrabold text-slate-600 flex items-center gap-2">
+                <span class="text-rose-300">🛍️</span> 我的魔法購物車
+            </h2>
+            <button id="cart-close-btn"
+                class="text-slate-400 hover:text-rose-400 transition-colors w-10 h-10 flex items-center justify-center rounded-full bg-white/50 hover:bg-white shadow-sm border border-white/60">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4 hide-scrollbar relative">
+            <!-- Empty State -->
+            <div id="cart-empty-state"
+                class="flex flex-col items-center justify-center h-full text-center opacity-70 absolute inset-0 transition-opacity duration-300">
+                <span class="text-6xl mb-4 drop-shadow-md">☁️</span>
+                <p class="text-slate-500 font-semibold text-lg">購物車空空如也<br />快去施展魔法把商品帶回家吧！</p>
+            </div>
+            <!-- Items will be injected here via JS -->
+            <div id="cart-items-list" class="flex flex-col gap-4 relative z-10 w-full"></div>
+        </div>
+
+        <!-- Sidebar Footer (Checkout) -->
+        <div class="p-6 border-t border-white/50 bg-white/40 backdrop-blur-md mt-auto relative z-20 rounded-t-[2rem]">
+            <div class="flex items-center justify-between mb-6">
+                <span class="text-slate-500 font-bold text-lg">總計金額</span>
+                <span id="cart-total"
+                    class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-indigo-400">$0</span>
+            </div>
+            <button id="checkout-btn"
+                class="btn-iridescent w-full py-4 text-white font-bold text-lg rounded-2xl shadow-lg hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none tracking-wider"
+                disabled>
+                確認結帳 ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div id="toast-notification"
+        class="fixed top-8 left-1/2 -translate-x-1/2 z-[60] glass bg-white/90 border border-t-2 border-l-2 border-white/80 px-8 py-4 rounded-full shadow-[0_10px_30px_rgba(200,160,255,0.2)] flex items-center gap-3 transform -translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+        <span class="text-2xl drop-shadow-sm">🌟</span>
+        <span id="toast-message" class="font-bold text-slate-600 font-['Quicksand'] tracking-wide"></span>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
